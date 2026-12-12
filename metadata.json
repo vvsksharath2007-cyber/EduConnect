@@ -1,0 +1,6 @@
+{
+  "name": "EduConnect",
+  "description": "Student Learning, Career Exploration and Mentoring Platform for 10th, 12th, Diploma, and College students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

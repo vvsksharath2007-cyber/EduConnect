@@ -1,0 +1,728 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Authenticated student profile storing academic level, interests, and daily learning streak.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "qualification": {
+          "type": "string",
+          "enum": ["10th", "12th", "diploma", "college"]
+        },
+        "stream": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "favoriteSubjects": {
+          "type": "array",
+          "description": "Up to 10 favorite subjects"
+        },
+        "interests": {
+          "type": "array",
+          "description": "Up to 10 career or study interests"
+        },
+        "dailyStreak": {
+          "type": "number"
+        },
+        "lastDailyQuizDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "qualification", "stream", "favoriteSubjects", "interests", "dailyStreak", "createdAt", "updatedAt"]
+    },
+    "SavedItem": {
+      "title": "SavedItem",
+      "description": "Item (course, skill course, resource, or syllabus) saved by a student.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["course", "skill", "resource", "syllabus"]
+        },
+        "refId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "afterLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["itemId", "userId", "itemType", "refId", "title", "field", "afterLevel", "savedAt"]
+    },
+    "SavedCourse": {
+      "title": "SavedCourse",
+      "description": "Course bookmarked by a student in their personal subcollection.",
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "afterLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "savedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["courseId", "title", "field", "afterLevel", "savedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Personal study planner item in the Learning Hub.",
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "dueDate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["taskId", "title", "subject", "dueDate", "completed", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed daily or practice quiz attempt for a student.",
+      "type": "object",
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizType": {
+          "type": "string",
+          "enum": ["daily", "practice"]
+        },
+        "quizTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "score": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["attemptId", "quizType", "quizTitle", "score", "totalQuestions", "dateKey", "completedAt"]
+    },
+    "VerifiedSourceNote": {
+      "title": "VerifiedSourceNote",
+      "description": "Student-saved verified official syllabus or admission source reference for a degree.",
+      "type": "object",
+      "properties": {
+        "noteId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sourceTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sourceUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "noteText": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["noteId", "courseId", "sourceTitle", "sourceUrl", "noteText", "createdAt"]
+    },
+    "MentorRequest": {
+      "title": "MentorRequest",
+      "description": "Mentoring session request submitted by a student to an academic mentor.",
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "studentQualification": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "mentorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mentorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "preferredSlot": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Scheduled", "Completed", "Cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["requestId", "studentId", "studentName", "studentQualification", "mentorId", "mentorName", "topic", "message", "preferredSlot", "status", "createdAt", "updatedAt"]
+    },
+    "CourseCatalogItem": {
+      "title": "CourseCatalogItem",
+      "description": "Published educational course and pathway entry.",
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "shortCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "primaryCategory": {
+          "type": "string",
+          "enum": ["after-10th", "after-12th", "diploma", "undergraduate", "postgraduate"]
+        },
+        "afterLevel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "stream": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "universityName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "sampleEligibility": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "sampleAdmissionInfo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "isSampleData": {
+          "type": "boolean"
+        }
+      },
+      "required": ["courseId", "title", "shortCode", "primaryCategory", "afterLevel", "stream", "field", "duration", "universityName", "academicYear", "summary", "sampleEligibility", "sampleAdmissionInfo", "isPublished", "isSampleData"]
+    },
+    "SyllabusCatalogItem": {
+      "title": "SyllabusCatalogItem",
+      "description": "Published semester-wise syllabus record for a degree or program.",
+      "type": "object",
+      "properties": {
+        "syllabusId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "courseId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "semesterNumber": {
+          "type": "number"
+        },
+        "semesterTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "universityName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subjectNames": {
+          "type": "array",
+          "description": "Up to 12 core subject titles"
+        },
+        "officialSourceUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "isSampleData": {
+          "type": "boolean"
+        }
+      },
+      "required": ["syllabusId", "courseId", "semesterNumber", "semesterTitle", "universityName", "academicYear", "subjectNames", "officialSourceUrl", "isPublished", "isSampleData"]
+    },
+    "CareerCatalogItem": {
+      "title": "CareerCatalogItem",
+      "description": "Published career and higher education guidance entry.",
+      "type": "object",
+      "properties": {
+        "careerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "requiredQualifications": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "technicalSkills": {
+          "type": "array",
+          "description": "Up to 15 technical skills"
+        },
+        "professionalSkills": {
+          "type": "array",
+          "description": "Up to 15 professional skills"
+        },
+        "higherEducationOptions": {
+          "type": "array",
+          "description": "Up to 10 higher education options"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "isSampleData": {
+          "type": "boolean"
+        }
+      },
+      "required": ["careerId", "title", "field", "description", "requiredQualifications", "technicalSkills", "professionalSkills", "higherEducationOptions", "isPublished", "isSampleData"]
+    },
+    "SkillCatalogItem": {
+      "title": "SkillCatalogItem",
+      "description": "Published additional skill and online course recommendation entry.",
+      "type": "object",
+      "properties": {
+        "skillId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "relatedCareerIds": {
+          "type": "array",
+          "description": "Up to 10 career IDs"
+        },
+        "costType": {
+          "type": "string",
+          "enum": ["Free", "Paid"]
+        },
+        "priceNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "certificateInfo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "duration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "skillsCovered": {
+          "type": "array",
+          "description": "Up to 12 skills covered"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "enrolmentVerified": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "isPublished": {
+          "type": "boolean"
+        }
+      },
+      "required": ["skillId", "title", "provider", "field", "relatedCareerIds", "costType", "priceNote", "certificateInfo", "duration", "level", "skillsCovered", "url", "enrolmentVerified", "description", "isPublished"]
+    },
+    "ResourceCatalogItem": {
+      "title": "ResourceCatalogItem",
+      "description": "Published study material or practice quiz resource for Learning Hub.",
+      "type": "object",
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "resourceType": {
+          "type": "string",
+          "enum": ["note", "quiz"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["10th", "12th", "diploma", "college"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "isSampleData": {
+          "type": "boolean"
+        }
+      },
+      "required": ["resourceId", "resourceType", "title", "subject", "level", "summary", "isPublished", "isSampleData"]
+    },
+    "MentorDirectoryItem": {
+      "title": "MentorDirectoryItem",
+      "description": "Public academic mentor profile without PII.",
+      "type": "object",
+      "properties": {
+        "mentorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "institution": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "expertise": {
+          "type": "array",
+          "description": "Up to 10 expertise areas"
+        },
+        "bio": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "availability": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "isPublished": {
+          "type": "boolean"
+        }
+      },
+      "required": ["mentorId", "name", "role", "institution", "expertise", "bio", "availability", "isPublished"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile owned by userId."
+    },
+    "/users/{userId}/savedCourses/{courseId}": {
+      "schema": { "$ref": "#/entities/SavedCourse" },
+      "description": "Legacy personal saved courses subcollection."
+    },
+    "/users/{userId}/studyTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/StudyTask" },
+      "description": "Student study planner tasks."
+    },
+    "/users/{userId}/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Student daily and practice quiz attempts."
+    },
+    "/users/{userId}/sourceNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/VerifiedSourceNote" },
+      "description": "Student-saved verified official source links for degrees."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CourseCatalogItem" },
+      "description": "Published public course catalog readable by students."
+    },
+    "/syllabus/{syllabusId}": {
+      "schema": { "$ref": "#/entities/SyllabusCatalogItem" },
+      "description": "Published degree and semester syllabus catalog readable by students."
+    },
+    "/careers/{careerId}": {
+      "schema": { "$ref": "#/entities/CareerCatalogItem" },
+      "description": "Published career and higher education guidance readable by students."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillCatalogItem" },
+      "description": "Published additional skill and online course recommendations readable by students."
+    },
+    "/resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/ResourceCatalogItem" },
+      "description": "Published study materials and practice quiz resources readable by students."
+    },
+    "/mentors/{mentorId}": {
+      "schema": { "$ref": "#/entities/MentorDirectoryItem" },
+      "description": "Published academic mentor profiles readable by students."
+    },
+    "/mentorRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/MentorRequest" },
+      "description": "Mentoring requests submitted by students."
+    },
+    "/savedItems/{itemId}": {
+      "schema": { "$ref": "#/entities/SavedItem" },
+      "description": "Student-saved courses, skills, syllabi, and resources owned by userId."
+    }
+  }
+}
